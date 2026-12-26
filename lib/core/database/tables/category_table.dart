@@ -1,0 +1,26 @@
+import 'package:drift/drift.dart';
+
+@DataClassName('CategoryData')
+class Categories extends Table {
+  TextColumn get id => text()();
+  TextColumn get code => text().nullable()();
+  TextColumn get name => text()();
+  TextColumn get slug => text().nullable()();
+  TextColumn get type => text()();
+  TextColumn get description => text().nullable()();
+  TextColumn get iconName => text().nullable()();
+  TextColumn get colorHex => text().nullable()();
+  TextColumn get imageUrl => text().nullable()();
+  TextColumn get parentId => text().nullable()();
+  IntColumn get level => integer().withDefault(const Constant(0))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  IntColumn get productCount => integer().withDefault(const Constant(0))();
+  IntColumn get usageCount => integer().withDefault(const Constant(0))();
+  BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
+  BoolColumn get isSystem => boolean().withDefault(const Constant(false))();
+  TextColumn get status => text().withDefault(const Constant('aktif'))();
+  BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+  @override Set<Column> get primaryKey => {id};
+}

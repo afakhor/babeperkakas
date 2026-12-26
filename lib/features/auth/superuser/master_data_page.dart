@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import '../../../core/utils/config.dart';
+
+// MASTER PRODUK
+import 'product/product_page.dart';
+import 'form_satu_pintu_page.dart';
+
+// PERAKITAN / PRODUKSI (keluar dari Persediaan IPOS 5, tile sendiri di Master)
+import 'stock/perakitan_page.dart';
+import 'stock/opname_lengkap_page.dart';
+
+// HUTANG SUPPLIER - PAYABLES IPOS
+import 'payables/payables_list_page.dart';
+import 'payables/payables_dashboard_page.dart';
+
+// PEMBELIAN / KULAK SUPPLIER
+import 'purchase/purchase_list_page.dart';
+import 'purchase/purchase_input_page.dart';
+
+// PIUTANG CUSTOMER - RECEIVABLES BARU INV-XXX-CSTMR
+import 'receivables/receivables_dashboard_page.dart';
+import 'receivables/receivables_list_page.dart';
+
+// [CERMIN-LABA] laporan satu halaman realtime + tutup buku final
+import 'reports/cermin_laba_page.dart';
+
+class MasterDataPage extends StatelessWidget {
+  const MasterDataPage({super.key});
+
+  void _showHutangMenu(BuildContext context) {
+    showModalBottomSheet(context: context, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (ctx) => SafeArea(child: ListView(shrinkWrap: true, padding: const EdgeInsets.all(16), children: [
+      const Text('HUTANG SUPPLIER - ANTI BOCOR', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), const SizedBox(height: 16),
+      _tile(ctx, Icons.request_quote_rounded, Colors.red.shade700, 'Hutang Supplier', 'Aging + Semua Lunas/Belum', const PayablesListPage()),
+      
+    ])));
+  }
+
+  void _showPembelianMenu(BuildContext context) {
+    showModalBottomSheet(context: context, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (ctx) => SafeArea(child: ListView(shrinkWrap: true, padding: const EdgeInsets.all(16), children: [
+      const Text('PEMBELIAN / KULAK', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), const SizedBox(height: 16),
+      _tile(ctx, Icons.list_alt_rounded, Colors.blue.shade700, 'List Faktur Kulak', 'No Faktur / Supplier', const PurchaseListPage()),
+      _tile(ctx, Icons.add_shopping_cart_rounded, Colors.green.shade700, 'Input Kulak Baru', 'Auto Hutang', const PurchaseInputPage()),
+    ])));
+  }
+
+  void _showPiutangMenu(BuildContext context) {
+    showModalBottomSheet(context: context, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (ctx) => SafeArea(child: ListView(shrinkWrap: true, padding: const EdgeInsets.all(16), children: [
+      const Text('PIUTANG CUSTOMER - ANTI NGENDOWN', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)), const SizedBox(height: 16),
+      _tile(ctx, Icons.credit_score_rounded, Colors.green.shade700, 'Piutang Customer', 'Aging + Semua Lunas/Belum', const ReceivablesListPage()),
+      
+    ])));
+  }
+
+  static Widget _tile(BuildContext ctx, IconData icon, Color color, String title, String subtitle, Widget page) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        leading: Container(padding: const EdgeInsets.all(10), decoration: BoxDecoration(color: color.withOpacity(0.15), borderRadius: BorderRadius.circular(10)), child: Icon(icon, color: color)),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+        subtitle: Text(subtitle, style: const TextStyle(fontSize: 11)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () { Navigator.pop(ctx); Navigator.push(ctx, MaterialPageRoute(builder: (_) => page)); },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final menus = [
+      {'title': 'KASIR\nTERPADU', 'subtitle': 'Barang/Customer/Supplier/Mutasi', 'icon': Icons.point_of_sale_rounded, 'color': Colors.green.shade800, 'type': 'page', 'page': const FormSatuPintuPage()},
+      {'title': 'Katalog\nBarang', 'subtitle': 'Katalog + FAB', 'icon': Icons.menu_book_rounded, 'color': Colors.orange.shade700, 'type': 'page', 'page': const ProductPage()},
+      {'title': 'PIUTANG\nCUSTOMER', 'subtitle': 'INV-XXX + MERAH', 'icon': Icons.credit_score_rounded, 'color': Colors.green.shade700, 'type': 'piutang', 'page': null},
+      {'title': 'HUTANG\nSUPPLIER', 'subtitle': 'Dashboard + List', 'icon': Icons.request_quote_rounded, 'color': Colors.red.shade700, 'type': 'hutang', 'page': null},
+      {'title': 'Perakitan /\nProduksi', 'subtitle': 'Bahan Baku -> Jadi', 'icon': Icons.precision_manufacturing_rounded, 'color': Colors.purple.shade700, 'type': 'page', 'page': const PerakitanPage()},
+      {'title': 'Stok\nOpname', 'subtitle': 'Sesi Hitung Realtime', 'icon': Icons.rule_rounded, 'color': Colors.orange.shade800, 'type': 'page', 'page': const OpnameLengkapPage()},
+      {'title': 'Pembelian', 'subtitle': 'PO & Masuk', 'icon': Icons.shopping_cart_checkout_rounded, 'color': Colors.purple.shade700, 'type': 'pembelian', 'page': null},
+      {'title': 'LAPORAN &\nTUTUP BUKU', 'subtitle': 'Cermin Laba', 'icon': Icons.analytics_rounded, 'color': Colors.black87, 'type': 'laporan', 'page': const CerminLabaPage()},
+    ];
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, title: const Text('Master Data - BABE.PERKAKAS', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16))),
+      body: GridView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 0.95),
+        itemCount: menus.length,
+        itemBuilder: (c, i) {
+          final m = menus[i];
+          final isLaporan = m['type'] == 'laporan';
+          return GlassCard(
+            onTap: () {
+              final type = m['type'] as String;
+              if (type == 'hutang') { _showHutangMenu(context); return; }
+              if (type == 'pembelian') { _showPembelianMenu(context); return; }
+              if (type == 'piutang') { _showPiutangMenu(context); return; }
+              final page = m['page'] as Widget?;
+              if (page!= null) Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+            },
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Stack(clipBehavior: Clip.none, children: [
+                Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: (m['color'] as Color).withOpacity(0.15), shape: BoxShape.circle), child: Icon(m['icon'] as IconData, size: 32, color: m['color'] as Color)),
+                if(isLaporan) Positioned(right: -6, top: -6, child: Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(10)), child: const Text('FINAL', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold)))),
+              ]),
+              const SizedBox(height: 12),
+              Text(m['title'] as String, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, height: 1.2)),
+              const SizedBox(height: 4),
+              Text(m['subtitle'] as String, textAlign: TextAlign.center, style: TextStyle(fontSize: 10, color: Colors.grey.shade600)),
+            ]),
+          );
+        },
+      ),
+    );
+  }
+}
