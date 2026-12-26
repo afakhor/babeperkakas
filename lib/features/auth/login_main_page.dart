@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import '../../core/utils/babe_brand.dart';
 import 'auth_provider.dart';
 import 'role_router.dart';
 
@@ -73,7 +74,7 @@ class _LoginMainPageState extends ConsumerState<LoginMainPage>
         child: Column(
           children: [
             const SizedBox(height: 30),
-            const Icon(Icons.store_rounded, size: 60, color: Colors.blue),
+            const LogoBabePerkakas(size: 84),
             const SizedBox(height: 10),
             const Text(
               'BABE.PERKAKAS',

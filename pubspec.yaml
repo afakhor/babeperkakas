@@ -37,6 +37,9 @@ dependencies:
   encrypt: ^5.0.3
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/logo_babe_perkakas.png
+    - assets/images/logo_babe_perkakas_cadangan.png
 dev_dependencies:
   flutter_test:
     sdk: flutter

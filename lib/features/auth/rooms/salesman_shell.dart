@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ud_putra_kasir/core/database/local_database.dart';
+import 'package:ud_putra_kasir/core/utils/babe_brand.dart';
 import 'package:ud_putra_kasir/features/auth/auth_provider.dart';
 import 'package:ud_putra_kasir/features/auth/login_main_page.dart';
 import 'package:ud_putra_kasir/features/auth/rooms/salesman_dashboard.dart';
@@ -86,18 +87,7 @@ class _SalesmanShellState extends ConsumerState<SalesmanShell> {
               scrolledUnderElevation: 0,
               title: Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(7),
-                    decoration: const BoxDecoration(
-                      color: Colors.black,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.person_rounded,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                  ),
+                  const LogoBabePerkakas(size: 40),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
