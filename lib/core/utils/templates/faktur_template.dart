@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../struk_components.dart';
+import '../babe_brand.dart';
 import 'struk_dto.dart';
 
 class FakturUnpaidTemplate extends StatelessWidget {
@@ -21,6 +22,8 @@ class FakturUnpaidTemplate extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        const KopStrukBabePerkakas(),
+        const SizedBox(height: 6),
         const StrukHeader("FAKTUR PENJUALAN"),
         const StrukInfoText("BABE.PERKAKAS"),
         const StrukDivider(),
@@ -72,6 +75,7 @@ class FakturUnpaidTemplate extends StatelessWidget {
 
         const SizedBox(height: 20),
         const StrukInfoText("Terima kasih atas kepercayaan Anda."),
+        const StempelStrukBabePerkakas(),
         const SizedBox(height: 10), // Padding aman pemotong printer thermal
       ],
     );

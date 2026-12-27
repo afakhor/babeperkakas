@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'struk_dto.dart';
 import '../struk_components.dart';
+import '../babe_brand.dart';
 
 class PosReceiptTemplate extends StatelessWidget {
   final PosReceiptDTO data;
@@ -21,6 +22,8 @@ class PosReceiptTemplate extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center, // Pastikan rata tengah
       children: [
+        const KopStrukBabePerkakas(),
+        const SizedBox(height: 6),
         const StrukHeader("BABE.PERKAKAS"),
         const StrukInfoText("Jl. Surabaya - Sidoarjo"),
         
@@ -53,6 +56,7 @@ class PosReceiptTemplate extends StatelessWidget {
 
         const SizedBox(height: 20), // Padding lebih lega untuk printer thermal
         const StrukInfoText("Terima Kasih atas Kunjungan Anda"),
+        const StempelStrukBabePerkakas(),
         const SizedBox(height: 10), // Memberi ruang potong kertas
       ],
     );

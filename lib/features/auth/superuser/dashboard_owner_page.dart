@@ -9,6 +9,7 @@ import 'payables/payables_dashboard_page.dart';
 import 'receivables/receivables_dashboard_page.dart';
 import 'widgets/sheet_bayar_kalender.dart';
 import '../../../core/utils/bayar_kalender.dart';
+import '../../../core/utils/babe_brand.dart';
 
 final financeProvider = StreamProvider((ref) => ref.watch(localDatabaseProvider).dashboardDao.watchFinanceSummary());
 final riskProvider = StreamProvider((ref) => ref.watch(localDatabaseProvider).dashboardDao.watchOwnerRiskStatus());
@@ -25,7 +26,7 @@ class DashboardOwnerPage extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: finance.when(
+      body: WatermarkBabePerkakas(child: finance.when(
         data: (d) => ListView(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 100),
           children: [
@@ -72,7 +73,7 @@ class DashboardOwnerPage extends ConsumerWidget {
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, s) => Center(child: Text('Error: $e')),
-      ),
+      )),
     );
   }
 

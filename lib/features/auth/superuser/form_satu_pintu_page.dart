@@ -18,7 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' hide Column;
 import '../../../core/database/local_database.dart';
 import '../../../core/security/paten_guard.dart';
-import '../../../core/utils/auto_persen.dart'; // [AUTO%] margin & BEP di samping harga
+import '../../../core/utils/auto_persen.dart';
+import '../../../core/utils/babe_brand.dart'; // [AUTO%] margin & BEP di samping harga
 import '../../../core/database/daos/paket_rakit_dao.dart'; // [PAKET-RAKIT] info paket
 import 'widgets/sheet_bayar_kalender.dart'; // [BAYAR-KALENDER] metode DP
 
@@ -1608,8 +1609,12 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kasir Terpadu',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Row(mainAxisSize: MainAxisSize.min, children: [
+          LogoBabePerkakasCadangan(size: 34),
+          SizedBox(width: 10),
+          Text('Kasir Terpadu',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+        ]),
         backgroundColor: const Color(0xFF00A65A),
         foregroundColor: Colors.white,
       ),

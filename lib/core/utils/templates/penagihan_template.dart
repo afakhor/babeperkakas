@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../struk_components.dart';
+import '../babe_brand.dart';
 import 'struk_dto.dart';
 
 // ===========================================================================
@@ -24,6 +25,8 @@ class PenagihanLunasTemplate extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        const KopStrukBabePerkakas(),
+        const SizedBox(height: 6),
         const StrukHeader("BUKTI PEMBAYARAN LUNAS"),
         const StrukInfoText("BABE.PERKAKAS"),
         const StrukDivider(),
@@ -40,6 +43,7 @@ class PenagihanLunasTemplate extends StatelessWidget {
 
         const SizedBox(height: 20),
         const StrukInfoText("Terima kasih atas pembayaran Anda."),
+        const StempelStrukBabePerkakas(),
         const SizedBox(height: 10), // Padding aman pemotong printer thermal
       ],
     );
@@ -68,6 +72,8 @@ class PenagihanTitipTemplate extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        const KopStrukBabePerkakas(),
+        const SizedBox(height: 6),
         const StrukHeader("BUKTI ANGSURAN / TITIP"),
         const StrukInfoText("BABE.PERKAKAS"),
         const StrukDivider(),
@@ -99,6 +105,7 @@ class PenagihanTitipTemplate extends StatelessWidget {
 
         const SizedBox(height: 20),
         const StrukInfoText("Simpan struk ini sebagai bukti pembayaran sah."),
+        const StempelStrukBabePerkakas(),
         const SizedBox(height: 10), // Padding aman pemotong printer thermal
       ],
     );

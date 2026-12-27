@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'core/security/paten_guard.dart';
 import 'core/utils/config.dart';
+import 'core/utils/babe_brand.dart';
 import 'features/auth/login_main_page.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/rooms/superuser_shell.dart';
@@ -299,7 +300,7 @@ class _PatenGateState extends State<PatenGate> {
   @override void initState() { super.initState(); _cekPaten(); }
 
   @override Widget build(BuildContext context) {
-    if(loading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: CircularProgressIndicator()));
+    if(loading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(height: 20), CircularProgressIndicator()])));
     if(isLocked) return _HalamanTerkunci(reason: lockReason);
     return const AppEntry();
   }
@@ -419,7 +420,9 @@ class _HalamanTerkunci extends StatelessWidget {
       body: Center(child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.lock, size: 90, color: Colors.red),
+          const LogoBabePerkakas(size: 84),
+          const SizedBox(height: 16),
+          const Icon(Icons.lock, size: 64, color: Colors.red),
           const SizedBox(height: 20),
           const Text("APLIKASI TERKUNCI KELANJUTANNYA HUBUNGI 👨‍💻BASKORO WINGCHUN OWNER BABE.INFO", textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
@@ -437,7 +440,7 @@ class AppEntry extends ConsumerWidget {
   @override Widget build(BuildContext context, WidgetRef ref) {
     final sessionAsync = ref.watch(authSessionProvider);
     final currentUser = ref.watch(currentUserProvider);
-    if (sessionAsync.isLoading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: CircularProgressIndicator()));
+    if (sessionAsync.isLoading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(height: 20), CircularProgressIndicator()])));
     final activeUser = currentUser ?? sessionAsync.value;
     if (activeUser == null) {
       return const Scaffold(
