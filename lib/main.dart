@@ -300,7 +300,7 @@ class _PatenGateState extends State<PatenGate> {
   @override void initState() { super.initState(); _cekPaten(); }
 
   @override Widget build(BuildContext context) {
-    if(loading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(height: 20), CircularProgressIndicator()])));
+    if(loading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Row(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(width: 16), LogoBabePerkakasCadangan(size: 96)]), SizedBox(height: 20), CircularProgressIndicator()])));
     if(isLocked) return _HalamanTerkunci(reason: lockReason);
     return const AppEntry();
   }
@@ -440,7 +440,7 @@ class AppEntry extends ConsumerWidget {
   @override Widget build(BuildContext context, WidgetRef ref) {
     final sessionAsync = ref.watch(authSessionProvider);
     final currentUser = ref.watch(currentUserProvider);
-    if (sessionAsync.isLoading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(height: 20), CircularProgressIndicator()])));
+    if (sessionAsync.isLoading) return const Scaffold(backgroundColor: Colors.transparent, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Row(mainAxisSize: MainAxisSize.min, children: [LogoBabePerkakas(size: 96), SizedBox(width: 16), LogoBabePerkakasCadangan(size: 96)]), SizedBox(height: 20), CircularProgressIndicator()])));
     final activeUser = currentUser ?? sessionAsync.value;
     if (activeUser == null) {
       return const Scaffold(
