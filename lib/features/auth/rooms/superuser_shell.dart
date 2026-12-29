@@ -140,7 +140,7 @@ class _SuperuserShellState extends ConsumerState<SuperuserShell> {
               bottom: 2,
               child: GestureDetector(
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FormSatuPintuPage())),
-                child: Image.asset(kLogoBabePerkakasCadangan, width: 84, height: 84, fit: BoxFit.contain),
+                child: Image.memory(kLogoBabeCadanganBytes, width: 84, height: 84, fit: BoxFit.contain),
               ),
             ),
           ],

@@ -1,4 +1,10 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'babe_logo_data.dart';
+
+final Uint8List kLogoBabeUtamaBytes = base64Decode(kLogoBabeUtamaB64);
+final Uint8List kLogoBabeCadanganBytes = base64Decode(kLogoBabeCadanganB64);
 
 /// Icon utama BABE.PERKAKAS: emblem empat kotak B-A-B-E.
 /// Dipakai di launcher, header Owner/Salesman, login, splash,
@@ -26,7 +32,7 @@ class LogoBabePerkakas extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(size * 0.24),
       ),
-      child: Image.asset(kLogoBabePerkakas, fit: BoxFit.contain),
+      child: Image.memory(kLogoBabeUtamaBytes, fit: BoxFit.contain),
     );
   }
 }
@@ -39,7 +45,7 @@ class LogoBabePerkakasCadangan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(kLogoBabePerkakasCadangan,
+    return Image.memory(kLogoBabeCadanganBytes,
         width: size, height: size, fit: BoxFit.contain);
   }
 }
@@ -59,7 +65,7 @@ class WatermarkBabePerkakas extends StatelessWidget {
             child: Center(
               child: Opacity(
                 opacity: 0.07,
-                child: Image.asset(kLogoBabePerkakasCadangan,
+                child: Image.memory(kLogoBabeCadanganBytes,
                     width: 280, height: 280, fit: BoxFit.contain),
               ),
             ),
