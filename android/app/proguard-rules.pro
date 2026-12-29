@@ -28,8 +28,8 @@
 -keep class org.jetbrains.** { *; }
 
 # Entry point aplikasi dan jembatan JNI pengaman offline.
--keep class com.example.iposapk.MainActivity { *; }
--keep class com.example.iposapk.PatenNative { *; }
+-keep class com.babe.perkakas.MainActivity { *; }
+-keep class com.babe.perkakas.PatenNative { *; }
 -keepclasseswithmembernames class * {
     native <methods>;
 }

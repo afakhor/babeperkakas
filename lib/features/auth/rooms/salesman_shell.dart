@@ -3,10 +3,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ud_putra_kasir/core/database/local_database.dart';
-import 'package:ud_putra_kasir/core/utils/babe_brand.dart';
 import 'package:ud_putra_kasir/features/auth/auth_provider.dart';
 import 'package:ud_putra_kasir/features/auth/login_main_page.dart';
 import 'package:ud_putra_kasir/features/auth/rooms/salesman_dashboard.dart';
+import 'package:ud_putra_kasir/core/utils/babe_brand.dart';
 import 'package:ud_putra_kasir/core/utils/pembagian_customer.dart';
 import 'package:ud_putra_kasir/features/auth/salesman_policy.dart';
 import 'package:ud_putra_kasir/features/auth/superuser/product/product_page.dart';
@@ -392,7 +392,7 @@ class _CustomerSalesmanPage extends ConsumerWidget {
                             fontWeight: FontWeight.w700,
                             fontSize: 13)),
                     subtitle: Text(
-                        '${c.wa ?? c.phone ?? '-'} · ${c.kota ?? '-'} · ${c.tierHarga} · ${c.paymentType}',
+                        '${c.wa ?? c.phone ?? '-'} · ${c.kota ?? '-'} · ${labelTierTb(c.tierHarga)} · ${c.paymentType}',
                         style: const TextStyle(fontSize: 11)),
                   ),
                 ),

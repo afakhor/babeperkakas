@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.iposapk"
+    namespace = "com.babe.perkakas"
     compileSdk = 35
     ndkVersion = "25.1.8937393"
 
@@ -23,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.babeperkakas.baskorowingchun.babeperkakas"
+        applicationId = "com.babe.perkakas.babeinfo"
         minSdk = 23
         // Target Android 15: menghindari peringatan Play Protect aplikasi lama.
         // Izin Bluetooth/penyimpanan mengikuti aturan scoped storage modern;

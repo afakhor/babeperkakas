@@ -383,7 +383,7 @@ bool tulisState(const std::string& path, const std::string& cert,
 }
 
 extern "C" JNIEXPORT jlongArray JNICALL
-Java_com_example_iposapk_PatenNative_nativeCek(JNIEnv* env, jobject,
+Java_com_babe_perkakas_PatenNative_nativeCek(JNIEnv* env, jobject,
                                                jobject context,
                                                jstring expected,
                                                jlong batasJam,
@@ -473,7 +473,7 @@ Java_com_example_iposapk_PatenNative_nativeCek(JNIEnv* env, jobject,
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_example_iposapk_PatenNative_nativeSegel(JNIEnv* env, jobject,
+Java_com_babe_perkakas_PatenNative_nativeSegel(JNIEnv* env, jobject,
                                                  jobject context,
                                                  jstring payload) {
   InfoAplikasi info;
@@ -483,7 +483,7 @@ Java_com_example_iposapk_PatenNative_nativeSegel(JNIEnv* env, jobject,
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_example_iposapk_PatenNative_nativeVerifikasi(JNIEnv* env, jobject,
+Java_com_babe_perkakas_PatenNative_nativeVerifikasi(JNIEnv* env, jobject,
                                                       jobject context,
                                                       jstring payload,
                                                       jstring mac) {

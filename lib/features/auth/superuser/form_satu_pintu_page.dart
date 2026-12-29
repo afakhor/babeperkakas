@@ -18,8 +18,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' hide Column;
 import '../../../core/database/local_database.dart';
 import '../../../core/security/paten_guard.dart';
-import '../../../core/utils/auto_persen.dart';
-import '../../../core/utils/babe_brand.dart'; // [AUTO%] margin & BEP di samping harga
+import '../../../core/utils/babe_brand.dart';
+import '../../../core/utils/auto_persen.dart'; // [AUTO%] margin & BEP di samping harga
+import '../../../core/utils/pembagian_customer.dart'; // [TB-LEVEL] label customer
 import '../../../core/database/daos/paket_rakit_dao.dart'; // [PAKET-RAKIT] info paket
 import 'widgets/sheet_bayar_kalender.dart'; // [BAYAR-KALENDER] metode DP
 
@@ -297,7 +298,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
                 try {
                   await aksi();
                 } catch (e) {
-                  _pesan('Gagal: $e', error: true);
+                  _pesan('Gagal: ${'$e'.replaceFirst('Exception: ', '')}', error: true);
                 } finally {
                   if (mounted) setState(() => _sibuk = false);
                 }
@@ -517,7 +518,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
                           title: Text(e.name,
                               style: const TextStyle(fontSize: 13)),
                           subtitle: Text(
-                              '${e.tierHarga} • ${e.paymentType} • Piutang ${_rp(e.sisaHutang)}',
+                              '${labelTierTb(e.tierHarga)} • ${e.paymentType} • Piutang ${_rp(e.sisaHutang)}',
                               style: const TextStyle(fontSize: 11)),
                           onTap: () => Navigator.pop(ctx, e),
                         );
@@ -577,14 +578,17 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
                 value: tier,
-                decoration: const InputDecoration(labelText: 'Tier Harga'),
+                decoration: const InputDecoration(labelText: 'TB Level'),
+                // [TB-LEVEL] Nilai tersimpan tetap lama (pemilihan
+                // harga membacanya), tampilan TB Level.
                 items: [
                   'Umum',
                   'Tier1 - Member',
                   'Tier2 - Grosir',
                   'Tier3 - Distributor'
                 ]
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                    .map((e) => DropdownMenuItem(
+                        value: e, child: Text(labelTierTb(e))))
                     .toList(),
                 onChanged: (v) => setD(() => tier = v ?? 'Umum'),
               ),
@@ -868,7 +872,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
   List<Widget> _formBarang() {
     return [
       const Text(
-        'Barang baru. Stok awal dicatat sebagai mutasi masuk, jadi kartu stok langsung nyambung. Harga tier kosong = ikut harga umum.',
+        'Barang baru. Stok awal dicatat sebagai mutasi masuk, jadi kartu stok langsung nyambung. Harga TB Level kosong = ikut TB Level 3.',
         style: TextStyle(fontSize: 12, color: Colors.grey),
       ),
       const SizedBox(height: 12),
@@ -909,17 +913,17 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
         Expanded(child: _input(_hppC, 'Harga Beli / HPP',
             uang: true, onChanged: (_) => setState(() {}))),
         const SizedBox(width: 8),
-        Expanded(child: _input(_jualUmumC, 'Jual Umum',
+        Expanded(child: _input(_jualUmumC, 'Jual TB Level 3',
             uang: true, onChanged: (_) => setState(() {}))),
       ]),
       Row(children: [
-        Expanded(child: _input(_jualT1C, 'Jual Tier 1',
+        Expanded(child: _input(_jualT1C, 'Jual TB Level 2',
             uang: true, onChanged: (_) => setState(() {}))),
         const SizedBox(width: 8),
-        Expanded(child: _input(_jualT2C, 'Jual Tier 2',
+        Expanded(child: _input(_jualT2C, 'Jual TB Level 1',
             uang: true, onChanged: (_) => setState(() {}))),
         const SizedBox(width: 8),
-        Expanded(child: _input(_jualT3C, 'Jual Tier 3',
+        Expanded(child: _input(_jualT3C, 'Jual TB Top Level',
             uang: true, onChanged: (_) => setState(() {}))),
       ]),
       _barisAutoPersen(),
@@ -969,10 +973,10 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
           child: Text('BEP ${_rp(bepDariHpp(hpp))}',
               style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
         ),
-        persen('Umum', umum),
-        persen('Tier 1', tier(_jualT1C)),
-        persen('Tier 2', tier(_jualT2C)),
-        persen('Tier 3', tier(_jualT3C)),
+        persen('TB Level 3', umum),
+        persen('TB Level 2', tier(_jualT1C)),
+        persen('TB Level 1', tier(_jualT2C)),
+        persen('TB Top Level', tier(_jualT3C)),
       ]),
     );
   }
@@ -1082,8 +1086,8 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
         Expanded(
           child: _pilihTombol(
             _customer == null
-                ? 'Customer: Umum / Eceran'
-                : 'Customer: ${_customer!.name} (${_customer!.tierHarga})',
+                ? 'Customer: Umum (TB Level 3)'
+                : 'Customer: ${_customer!.name} (${labelTierTb(_customer!.tierHarga)})',
             () async {
               final c = await _pilihCustomer();
               if (c != null) {
@@ -1098,7 +1102,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
         if (_customer != null)
           IconButton(
             icon: const Icon(Icons.close),
-            tooltip: 'Jadi Umum',
+            tooltip: 'Jadi customer umum',
             onPressed: () => setState(() {
               _customer = null;
               _tempoJualHari = 0;
@@ -1148,7 +1152,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
         if (_customer == null)
           const Padding(
             padding: EdgeInsets.only(bottom: 10),
-            child: Text('Ada sisa piutang: pilih customer dulu, jangan Umum.',
+            child: Text('Ada sisa piutang: pilih customer dulu.',
                 style: TextStyle(color: Colors.red, fontSize: 12)),
           ),
       ],
@@ -1551,8 +1555,12 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
     final rak =
         _rakMutasiC.text.trim().isEmpty ? null : _rakMutasiC.text.trim();
     if (_jenisMutasi == 'opname') {
-      if (_qtyMutasiC.text.trim().isEmpty || qty < 0) {
+      if (_qtyMutasiC.text.trim().isEmpty) {
         _pesan('Isi stok fisik dulu', error: true);
+        return;
+      }
+      if (qty < 0) {
+        _pesan('Stok fisik tidak boleh minus', error: true);
         return;
       }
       await _db.stockMutationDao.catatOpname(
