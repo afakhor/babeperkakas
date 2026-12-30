@@ -17,23 +17,15 @@ const String kLogoBabePerkakas = 'assets/images/logo_babe_perkakas.png';
 const String kLogoBabePerkakasCadangan =
     'assets/images/logo_babe_perkakas_cadangan.png';
 
-/// Logo utama dalam kotak putih membulat, untuk header dan login.
+/// Logo utama transparan tanpa kotak pembungkus, untuk header dan login.
 class LogoBabePerkakas extends StatelessWidget {
   final double size;
   const LogoBabePerkakas({super.key, this.size = 40});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      padding: EdgeInsets.all(size * 0.08),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(size * 0.24),
-      ),
-      child: Image.memory(kLogoBabeUtamaBytes, fit: BoxFit.contain),
-    );
+    return Image.memory(kLogoBabeUtamaBytes,
+        width: size, height: size, fit: BoxFit.contain);
   }
 }
 
