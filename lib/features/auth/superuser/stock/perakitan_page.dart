@@ -54,7 +54,7 @@ class PerakitanPage extends ConsumerWidget {
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => const _EditorPaketPage())),
+                          builder: (_) => const EditorPaketPage())),
                 ),
               ),
               const SizedBox(height: 16),
@@ -83,7 +83,7 @@ class PerakitanPage extends ConsumerWidget {
                       onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (_) => _EditorPaketPage(edit: p))),
+                              builder: (_) => EditorPaketPage(edit: p))),
                     ),
                   ),
               const Divider(height: 36),
@@ -93,7 +93,7 @@ class PerakitanPage extends ConsumerWidget {
                 onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (_) => const _RakitManualPage())),
+                        builder: (_) => const RakitManualPage())),
               ),
             ]);
           },
@@ -105,11 +105,11 @@ class PerakitanPage extends ConsumerWidget {
 
 /// [PAKET-RAKIT] Editor satu paket: nama/kode/harga seperti barang
 /// biasa + resep item isi. HPP tidak diketik, hasil hitung resep.
-class _EditorPaketPage extends ConsumerStatefulWidget {
+class EditorPaketPage extends ConsumerStatefulWidget {
   final ProductData? edit;
-  const _EditorPaketPage({this.edit});
+  const EditorPaketPage({super.key, this.edit});
   @override
-  ConsumerState<_EditorPaketPage> createState() => _EditorPaketState();
+  ConsumerState<EditorPaketPage> createState() => _EditorPaketState();
 }
 
 class _BarisBahan {
@@ -122,7 +122,7 @@ class _BarisBahan {
                 : qty.toString().replaceAll('.', ','));
 }
 
-class _EditorPaketState extends ConsumerState<_EditorPaketPage> {
+class _EditorPaketState extends ConsumerState<EditorPaketPage> {
   final _namaC = TextEditingController();
   final _kodeC = TextEditingController();
   final _kategoriC = TextEditingController(text: 'Umum');
@@ -649,13 +649,13 @@ class _EditorPaketState extends ConsumerState<_EditorPaketPage> {
 /// Rakit manual lama: sekali rakit, bahan keluar, barang jadi masuk.
 /// Dipertahankan apa adanya; paket tidak boleh jadi barang jadi/bahan
 /// di sini karena stok paket hidup di item isinya.
-class _RakitManualPage extends ConsumerStatefulWidget {
-  const _RakitManualPage();
+class RakitManualPage extends ConsumerStatefulWidget {
+  const RakitManualPage({super.key});
   @override
-  ConsumerState<_RakitManualPage> createState() => _RakitManualState();
+  ConsumerState<RakitManualPage> createState() => _RakitManualState();
 }
 
-class _RakitManualState extends ConsumerState<_RakitManualPage> {
+class _RakitManualState extends ConsumerState<RakitManualPage> {
   String? jadiId;
   String? jadiName;
   ProductData? jadiProduk;

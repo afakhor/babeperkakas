@@ -19,7 +19,8 @@ import 'package:drift/drift.dart' hide Column;
 import '../../../core/database/local_database.dart';
 import '../../../core/security/paten_guard.dart';
 import '../../../core/utils/babe_brand.dart';
-import '../../../core/utils/auto_persen.dart'; // [AUTO%] margin & BEP di samping harga
+import '../../../core/utils/auto_persen.dart';
+import '../../../core/utils/kategori_barang.dart'; // satu daftar kategori bersama Draft Kilat // [AUTO%] margin & BEP di samping harga
 import '../../../core/utils/pembagian_customer.dart'; // [TB-LEVEL] label customer
 import '../../../core/database/daos/paket_rakit_dao.dart'; // [PAKET-RAKIT] info paket
 import 'widgets/sheet_bayar_kalender.dart'; // [BAYAR-KALENDER] metode DP
@@ -80,21 +81,6 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
   final _stokAwalC = TextEditingController(text: '0');
   final _minStokC = TextEditingController(text: '5');
   String _kategori = 'Perkakas Tangan';
-  static const _kategoriList = [
-    'Perkakas Tangan',
-    'Perkakas Listrik & Mesin',
-    'Alat Ukur, Waterpass & Marking',
-    'Alat Pengaman & Safety Industri',
-    'Perlengkapan Pendukung Kerja',
-    'Aksesoris Perkakas',
-    'Alat Instalasi Umum',
-    'Alat Las & Perlengkapan Las',
-    'Alat Angkat & Angkut',
-    'Troli & Gerobak Industri',
-    'Genset & Generator',
-    'Kompresor & Air Tools',
-    'Umum',
-  ];
 
   // --- Mode Faktur Customer ---
   CustomerData? _customer; // null = Umum / eceran
@@ -895,7 +881,7 @@ class _FormSatuPintuState extends ConsumerState<FormSatuPintuPage> {
                   labelText: 'Kategori',
                   border: OutlineInputBorder(),
                   isDense: true),
-              items: _kategoriList
+              items: kategoriBarang
                   .map((e) => DropdownMenuItem(
                       value: e,
                       child: Text(e,
