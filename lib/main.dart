@@ -18,7 +18,7 @@ import 'features/auth/rooms/superuser_shell.dart';
 import 'features/auth/rooms/salesman_shell.dart';
 
 //kirim foto hubungi
-const bool PATEN_AKTIF = true;
+const bool PATEN_AKTIF = false;
 const int BATAS_JAM_TRIAL = 120;
 
 final ValueNotifier<HasilPaten?> _statusPaten = ValueNotifier<HasilPaten?>(null);
