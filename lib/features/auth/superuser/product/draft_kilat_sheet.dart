@@ -19,7 +19,7 @@ import '../../../../core/database/local_database.dart';
 import '../../../../core/utils/auto_persen.dart';
 import '../../../../core/utils/format_rupiah.dart';
 import '../../../../core/utils/kategori_barang.dart';
-import '../../stock/perakitan_page.dart';
+import '../stock/perakitan_page.dart';
 
 /// Buka Draft Kilat. [edit] terisi = edit barang yang sudah ada.
 Future<void> bukaDraftKilat(BuildContext context, LocalDatabase db,
