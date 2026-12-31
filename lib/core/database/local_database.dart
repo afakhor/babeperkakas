@@ -154,6 +154,26 @@ class LocalDatabase extends _$LocalDatabase {
   // LOGIKA LAMA - TIDAK DIUBAH SAMA SEKALI
   Future<void> prosesTransaksiPenyimpanan({required TransactionsCompanion dataTransaksi, required List<TransactionItemsCompanion> itemTransaksi}) async {
     await _pastikanCompanionTerbuka(date: dataTransaksi.date, createdAt: dataTransaksi.createdAt, aksi: 'Faktur customer'); // [CERMIN-LABA]
+    // [HARGA-FAKTUR] BEP merah menolak simpan di jalur bersama:
+    // harga per faktur bebas di atas BEP, di bawah BEP ditolak
+    // menyebut barangnya, data tidak berubah.
+    for (final item in itemTransaksi) {
+      final prod = await productDao.getProductById(item.productId.value);
+      if (prod == null || prod.buyPrice <= 0) continue;
+      final faktor = item.conversionFactor.value;
+      // [BEP-PAKET] Paket memakai BEP paket lama (110-x)%.
+      final resep = await paketRakitDao.resepPaket(item.productId.value);
+      final bep = resep.isNotEmpty
+          ? prod.buyPrice *
+              (110 - prod.bepPaketMinusPersen.clamp(0, 10)) /
+              100 *
+              faktor
+          : prod.buyPrice * 1.1 * faktor;
+      if (item.appliedTierPrice.value < bep - 0.01) {
+        throw Exception(
+            'Harga ${prod.name} di bawah BEP ${bep.round()}, simpan ditolak');
+      }
+    }
     await transaction(() async {
       // [PAKET-RAKIT] Baris paket tetap satu baris faktur, tetapi stok
       // yang keluar adalah item isinya per resep. Kecukupan SEMUA
