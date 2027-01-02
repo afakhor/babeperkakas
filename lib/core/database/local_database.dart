@@ -16,6 +16,7 @@ import 'tables/closing_book_table.dart';
 import 'tables/sales_order_table.dart'; // [SURAT-PESANAN]
 import 'tables/retur_table.dart'; // [RETUR] log retur/rusak
 import 'tables/kunjungan_absen_table.dart'; // [GPS-CAMERA]
+import 'tables/purchase_order_table.dart'; // [GRAFT-SEKAWAN] PO dokumen
 import 'daos/user_dao.dart';
 import 'daos/dashboard_dao.dart';
 import 'daos/category_dao.dart';
@@ -35,7 +36,7 @@ import 'daos/expense_dao.dart';
 import 'daos/retur_dao.dart'; // [RETUR]
 part 'local_database.g.dart';
 
-@DriftDatabase(tables: [Users, ShiftKasir, Categories, Products, ProductAssets, ProductUnits, ProductVariants, ProductBundleItems, Suppliers, StockMutations, Purchases, PurchaseItems, Transactions, TransactionItems, Customers, Payables, Receivables, DebtPayments, Expenses, AuditLogs, FraudAlerts, ClosingBooks, CategoryReportSnapshots, SalesOrders, SalesOrderItems, CustomerAssignmentHistories, TerminJadwals, BukuKasManuals, Returs, KunjunganAbsens])
+@DriftDatabase(tables: [Users, ShiftKasir, Categories, Products, ProductAssets, ProductUnits, ProductVariants, ProductBundleItems, Suppliers, StockMutations, Purchases, PurchaseItems, Transactions, TransactionItems, Customers, Payables, Receivables, DebtPayments, Expenses, AuditLogs, FraudAlerts, ClosingBooks, CategoryReportSnapshots, SalesOrders, SalesOrderItems, CustomerAssignmentHistories, TerminJadwals, BukuKasManuals, Returs, KunjunganAbsens, PurchaseOrders, PurchaseOrderItems])
 class LocalDatabase extends _$LocalDatabase {
   // Executor opsional hanya untuk test (database in-memory);
   // pemakaian aplikasi persis seperti sebelumnya.
@@ -59,7 +60,7 @@ class LocalDatabase extends _$LocalDatabase {
   late final ReturDao returDao = ReturDao(this); // [RETUR]
   AuditLogDao get fraudAlertDao => auditLogDao;
   
-  @override int get schemaVersion => 35; // 35: tabel kunjungan_absens GPS Camera; // [RETUR+BEP-PAKET] 34: tabel returs + kolom bep paket; 33: termin + buku kas manual
+  @override int get schemaVersion => 36; // 36: tabel PO dokumen graft Sekawan; // 35: tabel kunjungan_absens GPS Camera; // [RETUR+BEP-PAKET] 34: tabel returs + kolom bep paket; 33: termin + buku kas manual
   
   @override MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
@@ -113,6 +114,11 @@ class LocalDatabase extends _$LocalDatabase {
       // [GPS-CAMERA] tabel bukti absen kunjungan saja.
       if(from < 35){
         await m.createTable(kunjunganAbsens);
+      }
+      // [GRAFT-SEKAWAN] tabel PO dokumen saja; data lama aman.
+      if(from < 36){
+        await m.createTable(purchaseOrders);
+        await m.createTable(purchaseOrderItems);
       }
       if(from >= 27 && from < 29){
         await m.addColumn(closingBooks, closingBooks.kasMasuk);
@@ -177,6 +183,21 @@ class LocalDatabase extends _$LocalDatabase {
       if (item.appliedTierPrice.value < bep - 0.01) {
         throw Exception(
             'Harga ${prod.name} di bawah BEP ${bep.round()}, simpan ditolak');
+      }
+    }
+    // [GRAFT-SEKAWAN] Limit kredit customer ditegakkan: plafon 0 = bebas.
+    if (dataTransaksi.remainingDebt.value > 0 &&
+        dataTransaksi.customerId.value != null) {
+      final cust = await (select(customers)
+            ..where((t) => t.id.equals(dataTransaksi.customerId.value!)))
+          .getSingleOrNull();
+      if (cust != null &&
+          cust.plafonHutang > 0 &&
+          cust.sisaHutang + dataTransaksi.remainingDebt.value >
+              cust.plafonHutang) {
+        throw Exception(
+            'Limit kredit ${cust.name} terlampaui: plafon ${cust.plafonHutang.round()}, '
+            'sisa hutang ${cust.sisaHutang.round()}, simpan ditolak');
       }
     }
     await transaction(() async {
