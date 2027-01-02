@@ -15,6 +15,7 @@ import 'tables/audit_log_table.dart';
 import 'tables/closing_book_table.dart';
 import 'tables/sales_order_table.dart'; // [SURAT-PESANAN]
 import 'tables/retur_table.dart'; // [RETUR] log retur/rusak
+import 'tables/kunjungan_absen_table.dart'; // [GPS-CAMERA]
 import 'daos/user_dao.dart';
 import 'daos/dashboard_dao.dart';
 import 'daos/category_dao.dart';
@@ -34,7 +35,7 @@ import 'daos/expense_dao.dart';
 import 'daos/retur_dao.dart'; // [RETUR]
 part 'local_database.g.dart';
 
-@DriftDatabase(tables: [Users, ShiftKasir, Categories, Products, ProductAssets, ProductUnits, ProductVariants, ProductBundleItems, Suppliers, StockMutations, Purchases, PurchaseItems, Transactions, TransactionItems, Customers, Payables, Receivables, DebtPayments, Expenses, AuditLogs, FraudAlerts, ClosingBooks, CategoryReportSnapshots, SalesOrders, SalesOrderItems, CustomerAssignmentHistories, TerminJadwals, BukuKasManuals, Returs])
+@DriftDatabase(tables: [Users, ShiftKasir, Categories, Products, ProductAssets, ProductUnits, ProductVariants, ProductBundleItems, Suppliers, StockMutations, Purchases, PurchaseItems, Transactions, TransactionItems, Customers, Payables, Receivables, DebtPayments, Expenses, AuditLogs, FraudAlerts, ClosingBooks, CategoryReportSnapshots, SalesOrders, SalesOrderItems, CustomerAssignmentHistories, TerminJadwals, BukuKasManuals, Returs, KunjunganAbsens])
 class LocalDatabase extends _$LocalDatabase {
   // Executor opsional hanya untuk test (database in-memory);
   // pemakaian aplikasi persis seperti sebelumnya.
@@ -58,7 +59,7 @@ class LocalDatabase extends _$LocalDatabase {
   late final ReturDao returDao = ReturDao(this); // [RETUR]
   AuditLogDao get fraudAlertDao => auditLogDao;
   
-  @override int get schemaVersion => 34; // [RETUR+BEP-PAKET] 34: tabel returs + kolom bep paket; 33: termin + buku kas manual
+  @override int get schemaVersion => 35; // 35: tabel kunjungan_absens GPS Camera; // [RETUR+BEP-PAKET] 34: tabel returs + kolom bep paket; 33: termin + buku kas manual
   
   @override MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
@@ -108,6 +109,10 @@ class LocalDatabase extends _$LocalDatabase {
       if(from < 34){
         await m.createTable(returs);
         await m.addColumn(products, products.bepPaketMinusPersen);
+      }
+      // [GPS-CAMERA] tabel bukti absen kunjungan saja.
+      if(from < 35){
+        await m.createTable(kunjunganAbsens);
       }
       if(from >= 27 && from < 29){
         await m.addColumn(closingBooks, closingBooks.kasMasuk);
