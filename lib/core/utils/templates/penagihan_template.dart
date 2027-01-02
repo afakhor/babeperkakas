@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../bukti_bayar_thermal.dart';
 import '../struk_components.dart';
 import '../babe_brand.dart';
 import 'struk_dto.dart';
@@ -19,8 +20,7 @@ class PenagihanLunasTemplate extends StatelessWidget {
       symbol: 'Rp ', 
       decimalDigits: 2,
     );
-    final dateFmt = DateFormat('dd/MM/yyyy HH:mm');
-
+    
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -33,7 +33,7 @@ class PenagihanLunasTemplate extends StatelessWidget {
 
         StrukInfoText("No Faktur: ${data.invoiceId}"),
         StrukInfoText("Pelanggan: ${data.customerName}"),
-        StrukInfoText("Tgl Bayar: ${dateFmt.format(data.paymentDate)}"),
+        StrukInfoText("Tgl Bayar: ${formatWaktuLengkap(data.paymentDate)}"),
         const StrukDivider(),
 
         StrukRow("TOTAL DIBAYAR:", currency.format(data.totalPaid), isBold: true),
@@ -65,8 +65,7 @@ class PenagihanTitipTemplate extends StatelessWidget {
       symbol: 'Rp ', 
       decimalDigits: 2,
     );
-    final dateFmt = DateFormat('dd/MM/yyyy HH:mm');
-    final historyDateFmt = DateFormat('dd/MM/yy HH:mm');
+        final historyDateFmt = DateFormat('dd/MM/yy HH:mm');
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -80,7 +79,7 @@ class PenagihanTitipTemplate extends StatelessWidget {
 
         StrukInfoText("No Faktur: ${data.invoiceId}"),
         StrukInfoText("Pelanggan: ${data.customerName}"),
-        StrukInfoText("Tgl Bayar: ${dateFmt.format(data.paymentDate)}"),
+        StrukInfoText("Tgl Bayar: ${formatWaktuLengkap(data.paymentDate)}"),
         const StrukDivider(),
 
         StrukRow("TOTAL PIUTANG:", currency.format(data.totalDebt)),

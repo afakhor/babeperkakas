@@ -763,6 +763,7 @@ class _State extends ConsumerState<SalesmanDashboard> {
                 nominalBayar: nominal,
                 paymentMethod: metode,
                 userId: widget.user.id,
+                userRole: 'salesman',
                 paymentDate: tanggal,
               );
             },
@@ -804,6 +805,7 @@ class _State extends ConsumerState<SalesmanDashboard> {
                 nominalBayar: nominal,
                 paymentMethod: metode,
                 userId: widget.user.id,
+                userRole: 'salesman',
                 paymentDate: tanggal,
               );
             },
@@ -1429,6 +1431,16 @@ class _BuatPesananSheetState extends ConsumerState<_BuatPesananSheet> {
           await db.into(db.salesOrderItems).insert(it);
         }
       });
+      // [LOG-AKTIVITAS] Draft faktur sales ke LOG AUDIT.
+      await db.auditLogDao.catat(
+        userId: widget.user.id,
+        userRole: 'salesman',
+        aksi: 'DRAFT_FAKTUR_DIBUAT',
+        judul:
+            'Salesman ${widget.user.name} buat draft faktur ${widget.toko.name}',
+        deskripsi: 'Menunggu Owner · total $subtotal · $now',
+        referensi: id,
+      );
       if (!mounted) return;
       Navigator.pop(context, true);
     } catch (e) {
